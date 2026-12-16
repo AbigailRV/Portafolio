@@ -22,25 +22,65 @@ const PROJECTS = [
             },
             ts: {
                 service: { es: 'Modelos de datos', en: 'Data models' },
-                use: { es: 'Define el tipo de cada dato que intercambia con la API, para detectar errores al compilar.', en: 'It defines the type of all data exchanged with the API, to catch errors at compile time.' }
+                use: { es: 'Define los datos de la API y activa el giro de la rueda cuando la sección entra en pantalla.', en: 'TypeScript defines API data types and starts the wheel animation when its section comes into view.' }
             },
             html: {
                 service: { es: 'Formularios', en: 'Forms' },
                 use: { es: 'Estructura las ventas, compras y clientes con un nombre visible en cada campo.', en: 'It structures sales, purchases, and customers with a visible label on every field.' }
             },
             css: {
-                service: { es: 'Interfaz del sistema', en: 'System interface' },
-                use: { es: 'Da el modo claro y oscuro, y adapta cada pantalla al celular.', en: 'It provides the light and dark modes, and adapts every screen to mobile.' }
+                service: { es: 'Interfaz y animaciones', en: 'Interface and animations' },
+                use: { es: 'Adapta el panel a móviles, define los temas claro y oscuro y anima la moto y las etiquetas de la portada.', en: 'CSS adapts the dashboard to mobile, defines light and dark themes and animates the scooter and labels on the homepage.' }
             },
             git: {
                 service: { es: 'Repositorios e integración continua', en: 'Repositories and continuous integration' },
                 use: { es: 'Versiona el backend y el frontend por separado. Cada push ejecuta las pruebas en GitHub Actions.', en: 'It versions the backend and frontend separately. Every push runs the tests on GitHub Actions.' }
             }
         },
-        image: 'images/rueda.webp',
+        image: 'images/rueda.webp?v=moto-roja',
+        frontend: 'https://github.com/AbigailRV/rueda-frontend',
         link: 'https://rueda-frontend.vercel.app',
         code: 'https://github.com/AbigailRV/rueda-backend',
         lights: ['#ffd23f', '#d43d3d']
+    },
+    {
+        title: 'Cuarto',
+        logo: 'images/cuarto-logo.svg',
+        font: { name: 'Sora', file: 'fonts/sora.woff2', weight: 700 },
+        description: {
+            es: 'Demo de reservas de hotel con un calendario de ocupación y un panel para recepción.',
+            en: 'Hotel booking demo with an occupancy calendar and a front desk dashboard.'
+        },
+        tech: {
+            react: {
+                service: { es: 'Reservas y recepción', en: 'Bookings and front desk' },
+                use: { es: 'El buscador muestra las habitaciones disponibles y el calendario se actualiza al registrar una reserva.', en: 'The search shows available rooms and the calendar updates when a booking is made.' }
+            },
+            js: {
+                service: { es: 'Disponibilidad y tarifas', en: 'Availability and rates' },
+                use: { es: 'Comprueba si las fechas se cruzan con otra reserva y calcula el total según las noches y la tarifa de fin de semana.', en: 'JavaScript checks for overlapping bookings and calculates the total using nightly and weekend rates.' }
+            },
+            tailwind: {
+                service: { es: 'Buscador de habitaciones', en: 'Room search' },
+                use: { es: 'Distribuye los controles de fechas y huéspedes según el ancho de la pantalla.', en: 'Utility classes arrange the date and guest controls to fit the screen.' }
+            },
+            html: {
+                service: { es: 'Formulario de reserva', en: 'Booking form' },
+                use: { es: 'Los campos de fecha y correo validan los datos antes de confirmar la reserva de prueba.', en: 'Date and email fields validate guest details before confirming a test booking.' }
+            },
+            css: {
+                service: { es: 'Calendario de recepción', en: 'Front desk calendar' },
+                use: { es: 'Distingue las estancias por color y separa las llegadas y salidas del calendario.', en: 'CSS distinguishes stay statuses by color and separates arrivals and departures from the calendar.' }
+            },
+            git: {
+                service: { es: 'Publicación en Vercel', en: 'Vercel deployment' },
+                use: { es: 'Cada cambio en la rama principal de GitHub activa un despliegue de la demo en Vercel.', en: 'Each push to the main branch on GitHub triggers a demo deployment on Vercel.' }
+            }
+        },
+        image: 'images/cuarto.webp',
+        link: 'https://cuarto-frontend.vercel.app/',
+        code: 'https://github.com/AbigailRV/cuarto-frontend',
+        lights: ['#ffcf8c', '#785246']
     },
 ];
 
@@ -312,7 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         $('#projectActions').replaceChildren(
             ...(p.link ? [go(p.link, t('projects.view'), 'button')] : []),
-            ...(p.code ? [go(p.code, t('projects.code'), 'button button-line')] : [])
+            ...(p.frontend ? [go(p.frontend, 'Frontend', 'button button-line')] : []),
+            ...(p.code ? [go(p.code, p.frontend ? 'Backend' : t('projects.code'), 'button button-line')] : [])
         );
         if (p.lights) {
             root.style.setProperty('--light-a', p.lights[0]);

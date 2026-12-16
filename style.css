@@ -96,7 +96,7 @@ header::before {
 }
 .lit header::before { opacity: 0; }
 .brand { display: block; color: inherit; }
-.brand svg { display: block; height: 30px; width: auto; }
+.brand svg { display: block; height: 26px; width: auto; }
 nav { display: flex; align-items: center; gap: 32px; }
 .nav-links { list-style: none; display: flex; gap: 28px; }
 .nav-links a { text-decoration: none; padding-block: 8px; }
