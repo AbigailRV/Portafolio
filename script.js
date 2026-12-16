@@ -131,9 +131,7 @@ const TEXT = {
         'contact.title': 'Contacto', 'contact.text': '¿Tienes un proyecto o una oportunidad? Escríbeme.',
         'contact.copy': 'Haz clic en el correo para copiarlo',
         'contact.copied': 'Correo copiado', 'contact.failed': 'No se pudo copiar. Usa el enlace de abajo.',
-        'contact.write': 'Enviar un correo', 'contact.github': 'Ver GitHub',
-        'inspect.intro': 'Saludo', 'inspect.title': 'Título principal', 'inspect.heading': 'Título de sección', 'inspect.text': 'Párrafo',
-        'inspect.actions': 'Botones', 'inspect.list': 'Lista de datos', 'inspect.image': 'Ilustración', 'inspect.diagram': 'Diagrama', 'inspect.project': 'Logo del proyecto'
+        'contact.write': 'Enviar un correo', 'contact.github': 'Ver GitHub'
     },
     en: {
         'nav.about': 'About', 'nav.skills': 'Skills', 'nav.projects': 'Projects', 'nav.contact': 'Contact', 'nav.menu': 'Menu',
@@ -156,9 +154,7 @@ const TEXT = {
         'contact.title': 'Contact', 'contact.text': 'Do you have a project or an opportunity? Write to me.',
         'contact.copy': 'Click the email to copy it',
         'contact.copied': 'Email copied', 'contact.failed': "Couldn't copy it. Use the link below.",
-        'contact.write': 'Send an email', 'contact.github': 'View GitHub',
-        'inspect.intro': 'Greeting', 'inspect.title': 'Main title', 'inspect.heading': 'Section title', 'inspect.text': 'Paragraph',
-        'inspect.actions': 'Buttons', 'inspect.list': 'Fact list', 'inspect.image': 'Illustration', 'inspect.diagram': 'Diagram', 'inspect.project': 'Project logo'
+        'contact.write': 'Send an email', 'contact.github': 'View GitHub'
     }
 };
 
@@ -289,7 +285,6 @@ document.addEventListener('DOMContentLoaded', () => {
             open.type = 'button';
             open.setAttribute('aria-haspopup', 'dialog');
             open.setAttribute('aria-label', `${t('projects.open')} ${p.title}`);
-            open.dataset.inspect = 'project';
             const logo = el('img');
             logo.src = p.logo; logo.alt = '';
             open.append(logo);
@@ -338,10 +333,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const slide = way => track.scrollBy({ left: way * track.firstElementChild.offsetWidth, behavior: calm ? 'auto' : 'smooth' });
     $('#prevProject').addEventListener('click', () => slide(-1));
     $('#nextProject').addEventListener('click', () => slide(1));
-    let trackTimer;
     track.addEventListener('scroll', () => {
         updateArrows();
-        clearTimeout(trackTimer); trackTimer = setTimeout(measure, 150);
     }, { passive: true });
     addEventListener('resize', updateArrows);
 
@@ -367,31 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', () => menu(false));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
-    let reveals = [];
     function measure() {
-        $$('main > section').forEach(section => {
-            let sheet = $(':scope > .blueprint', section);
-            if (!sheet) {
-                sheet = el('div', 'blueprint');
-                sheet.setAttribute('aria-hidden', 'true');
-                section.append(sheet);
-            }
-            const base = section.getBoundingClientRect();
-            sheet.replaceChildren(...$$('[data-inspect]', section).filter(n => n.offsetWidth).map(n => {
-                const r = n.getBoundingClientRect();
-                const css = getComputedStyle(n);
-                const label = t(`inspect.${n.dataset.inspect}`);
-                const tag = n.tagName.toLowerCase();
-                const detailText = /^(h1|h2|h3|p)$/.test(tag)
-                    ? `<${tag}> ${Math.round(parseFloat(css.fontSize))}px`
-                    : `${Math.round(r.width)} × ${Math.round(r.height)}`;
-                const box = el('div', 'spec');
-                box.style.cssText = `left:${r.left - base.left}px;top:${r.top - base.top}px;width:${r.width}px;height:${r.height}px`;
-                box.append(el('span', '', `${label}  ${detailText}`));
-                return box;
-            }));
-        });
-        reveals = $$('.blueprint, .sketch').map(node => ({ node }));
         letters.forEach(l => {
             const r = l.node.getBoundingClientRect();
             l.x = r.left + r.width / 2 + scrollX;
@@ -461,14 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
         $('.light-a').style.transform = `translate(${a.x}px, ${a.y}px)`;
         $('.light-b').style.transform = `translate(${b.x}px, ${b.y}px)`;
 
-        const rects = reveals.map(r => r.node.getBoundingClientRect());
         const face = avatar.getBoundingClientRect();
-        reveals.forEach(({ node }, i) => {
-            const r = rects[i];
-            if (r.bottom < 0 || r.top > innerHeight) return;
-            node.style.setProperty('--mx', `${a.x - r.left}px`);
-            node.style.setProperty('--my', `${a.y - r.top}px`);
-        });
 
         if (scrollY < innerHeight) {
             const reach = Math.max(130, innerWidth * 0.13);
