@@ -77,7 +77,7 @@ const PROJECTS = [
                 use: { es: 'Cada cambio en la rama principal de GitHub activa un despliegue de la demo en Vercel.', en: 'Each push to the main branch on GitHub triggers a demo deployment on Vercel.' }
             }
         },
-        image: 'images/cuarto.webp',
+        image: 'images/cuarto.webp?v=portada-completa',
         link: 'https://cuarto-frontend.vercel.app/',
         code: 'https://github.com/AbigailRV/cuarto-frontend',
         lights: ['#ffcf8c', '#785246']
