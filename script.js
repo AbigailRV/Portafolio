@@ -1,5 +1,42 @@
 const PROJECTS = [
     {
+        title: 'Raymundo Motos',
+        logo: 'images/raymundo-logo.png',
+        font: { name: 'Archivo', file: 'fonts/archivo.woff2', weight: 800 },
+        description: {
+            es: 'Tienda de motos en Jauja con catálogo administrable, recomendaciones con IA y pedidos por WhatsApp.',
+            en: 'Motorcycle store in Jauja with a catalog management dashboard, AI recommendations and WhatsApp orders.'
+        },
+        tech: {
+            js: {
+                service: { es: 'Catálogo y pedidos', en: 'Catalog and orders' },
+                use: { es: 'Filtra las motos, cambia la vista según el color elegido y genera el pedido en PDF para enviarlo por WhatsApp.', en: 'JavaScript filters motorcycles, previews colors and generates a PDF order to share on WhatsApp.' }
+            },
+            node: {
+                service: { es: 'Panel de administración y asistente', en: 'Admin dashboard and assistant' },
+                use: { es: 'Guarda productos y precios en Vercel Blob y conecta a Gemini con el catálogo publicado mediante Vercel AI Gateway.', en: 'Node.js stores products and prices in Vercel Blob and connects Gemini to the public catalog through Vercel AI Gateway.' }
+            },
+            html: {
+                service: { es: 'Fichas y formulario de pedido', en: 'Product pages and order form' },
+                use: { es: 'Organiza las especificaciones de cada moto y valida los campos obligatorios del pedido.', en: 'HTML structures motorcycle specifications and validates required order fields.' }
+            },
+            css: {
+                service: { es: 'Catálogo adaptable', en: 'Responsive catalog' },
+                use: { es: 'Ajusta los filtros y las tarjetas de producto al espacio disponible en celulares y computadoras.', en: 'CSS adapts filters and product cards to mobile and desktop screens.' }
+            },
+            git: {
+                service: { es: 'Publicación de la tienda', en: 'Store deployment' },
+                use: { es: 'Cada actualización de la rama principal en GitHub publica una nueva versión en Vercel.', en: 'Each push to the main branch on GitHub deploys the store to Vercel.' }
+            },
+            'Vercel Blob': {},
+            'Gemini': {}
+        },
+        image: 'images/raymundo-motos.webp',
+        link: 'https://raymundo-motos.vercel.app/',
+        code: 'https://github.com/AbigailRV/raymundo-motos',
+        lights: ['#ff271c', '#99151a']
+    },
+    {
         title: 'Rueda',
         logo: 'images/rueda-logo.svg',
         font: { name: 'Manrope', file: 'fonts/manrope.woff2', weight: 800 },
