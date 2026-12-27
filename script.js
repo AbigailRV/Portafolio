@@ -86,8 +86,8 @@ const PROJECTS = [
     },
     {
         title: 'Cuarto',
-        logo: 'images/cuarto-logo.svg?v=trebol',
-        wordmark: 'images/cuarto-marca.svg?v=trebol',
+        logo: 'images/cuarto-logo.svg?v=crema',
+        wordmark: 'images/cuarto-marca.svg?v=crema',
         font: { name: 'Sora', file: 'fonts/sora.woff2', weight: 700 },
         description: { es: 'Reservas de hotel', en: 'Hotel reservations' },
         summary: {
@@ -120,7 +120,7 @@ const PROJECTS = [
                 use: { es: 'Cada cambio en la rama principal de GitHub activa un despliegue de la demo en Vercel.', en: 'Each push to the main branch on GitHub triggers a demo deployment on Vercel.' }
             }
         },
-        image: 'images/cuarto.webp?v=trebol',
+        image: 'images/cuarto.webp?v=crema',
         link: 'https://cuarto-frontend.vercel.app/',
         code: 'https://github.com/AbigailRV/cuarto-frontend',
         lights: ['#ffcf8c', '#785246']
