@@ -4,8 +4,8 @@ const PROJECTS = [
         logo: 'images/raymundo-logo.png',
         font: { name: 'Archivo', file: 'fonts/archivo.woff2', weight: 800 },
         description: {
-            es: 'Tienda de motos en Jauja con catálogo administrable, recomendaciones con IA y pedidos por WhatsApp.',
-            en: 'Motorcycle store in Jauja with a catalog management dashboard, AI recommendations and WhatsApp orders.'
+            es: 'Tienda de motos con catálogo administrable, recomendaciones con IA y pedidos por WhatsApp.',
+            en: 'Motorcycle store with a catalog management dashboard, AI recommendations and WhatsApp orders.'
         },
         tech: {
             js: {
