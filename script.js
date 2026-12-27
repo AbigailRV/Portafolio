@@ -557,6 +557,13 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => avatar.classList.remove('blink'), 130);
     }, 4200);
 
+    if (!touch) {
+        const write = $('#writeBtn');
+        write.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent($('#emailBtn').textContent)}`;
+        write.target = '_blank';
+        write.rel = 'noopener';
+    }
+
     let copyTimer;
     $('#emailBtn').addEventListener('click', async () => {
         let ok = true;
