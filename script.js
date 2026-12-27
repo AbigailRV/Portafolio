@@ -38,7 +38,9 @@ const PROJECTS = [
     },
     {
         title: 'Rueda',
-        logo: 'images/rueda-logo.svg',
+        logo: 'images/rueda-logo.svg?v=2',
+        wordmark: 'images/rueda-marca.svg',
+        coverBrand: 'rueda',
         font: { name: 'Manrope', file: 'fonts/manrope.woff2', weight: 800 },
         description: {
             es: 'Sistema de inventario y ventas para una tienda de motos eléctricas.',
@@ -82,7 +84,9 @@ const PROJECTS = [
     },
     {
         title: 'Cuarto',
-        logo: 'images/cuarto-logo.svg',
+        logo: 'images/cuarto-logo.svg?v=2',
+        wordmark: 'images/cuarto-marca.svg',
+        coverBrand: 'cuarto',
         font: { name: 'Sora', file: 'fonts/sora.woff2', weight: 700 },
         description: {
             es: 'Demo de reservas de hotel con un calendario de ocupación y un panel para recepción.',
@@ -378,7 +382,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function openProject(p) {
         $('#projectName').textContent = p.title;
         brand($('#projectName'), p);
+        if (p.wordmark) {
+            const mark = el('img', 'project-wordmark');
+            mark.src = p.wordmark;
+            mark.alt = p.title;
+            $('#projectName').replaceChildren(mark);
+        }
         const shot = $('#projectShot');
+        shot.parentElement.dataset.brand = p.coverBrand || '';
         shot.hidden = !p.image;
         if (p.image) { shot.src = p.image; shot.alt = `${t('sketch.image')}: ${p.title}`; }
         $('#projectTech').textContent = Object.keys(p.tech || {}).map(k => SKILLS[k] ? SKILLS[k].name : k).join(', ');

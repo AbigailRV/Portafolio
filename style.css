@@ -238,7 +238,22 @@ section { position: relative; padding: 130px clamp(20px, 7vw, 110px); }
 .box-head h3 { font-family: var(--display); font-weight: 500; font-size: 1.75rem; line-height: 1.2; }
 .box-close { margin-right: -10px; padding: 10px; }
 .box-close svg { width: 24px; height: 24px; }
-.box-shot { display: block; width: 100%; height: auto; margin-top: 10px; border-radius: 8px; }
+.project-wordmark { display: block; height: 38px; width: auto; }
+.project-cover { position: relative; margin-top: 10px; }
+/* Coordenadas relativas al encabezado de cada captura. */
+.project-cover[data-brand]:not([data-brand=""])::after {
+    content: ''; position: absolute; pointer-events: none;
+    background-position: center; background-repeat: no-repeat; background-size: auto 72%;
+}
+.project-cover[data-brand="rueda"]::after {
+    left: 10.5%; top: 1.1%; width: 8%; height: 4.4%;
+    background-color: #f8d55d; background-image: url("images/rueda-marca-azul.svg");
+}
+.project-cover[data-brand="cuarto"]::after {
+    left: 20.9%; top: 1.25%; width: 7.8%; height: 4.15%;
+    background-color: #33221c; background-image: url("images/cuarto-marca.svg");
+}
+.box-shot { display: block; width: 100%; height: auto; border-radius: 8px; }
 .box-shot[hidden] { display: none; }
 .box-foot { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 28px; }
 .box-foot dt { color: #c9bfc6; font-size: 0.9375rem; }
