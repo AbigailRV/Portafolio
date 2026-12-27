@@ -250,7 +250,7 @@ section { position: relative; padding: 130px clamp(20px, 7vw, 110px); }
 }
 .project-cover[data-brand="cuarto"]::after {
     left: 20.9%; top: 1.25%; width: 7.8%; height: 4.15%;
-    background-color: #33221c; background-image: url("images/cuarto-marca.svg?v=luna");
+    background-color: #33221c; background-image: url("images/cuarto-marca.svg?v=serif");
 }
 .box-shot { display: block; width: 100%; height: auto; border-radius: 8px; }
 .box-shot[hidden] { display: none; }

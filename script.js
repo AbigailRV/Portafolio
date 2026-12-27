@@ -86,8 +86,8 @@ const PROJECTS = [
     },
     {
         title: 'Cuarto',
-        logo: 'images/cuarto-logo.svg?v=luna',
-        wordmark: 'images/cuarto-marca.svg?v=luna',
+        logo: 'images/cuarto-logo.svg?v=serif',
+        wordmark: 'images/cuarto-marca.svg?v=serif',
         coverBrand: 'cuarto',
         font: { name: 'Sora', file: 'fonts/sora.woff2', weight: 700 },
         description: { es: 'Reservas de hotel', en: 'Hotel reservations' },
