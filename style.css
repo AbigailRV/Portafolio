@@ -212,11 +212,10 @@ section { position: relative; padding: 130px clamp(20px, 7vw, 110px); }
 .project:last-child { margin-right: auto; }
 .project-logo { width: clamp(168px, 15vw, 216px); aspect-ratio: 1; border-radius: 50%; }
 .project-logo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: transform 0.35s var(--ease); }
-.project-logo::after { content: ''; position: absolute; inset: 0; }
-.project:hover .project-logo img { transform: scale(1.06); }
-.project:active .project-logo img { transform: scale(0.98); }
+.project-logo:hover img, .project-logo:focus-visible img { transform: scale(1.06); }
+.project-logo:active img { transform: scale(0.98); }
 .project h3 { margin-top: 26px; font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1.1; }
-.project .body-text { margin-top: 10px; max-width: 20rem; text-wrap: balance; }
+.project .body-text { margin-top: 8px; font-size: 1rem; line-height: 1.4; text-align: center; }
 .arrow { position: absolute; top: 110px; z-index: 3; padding: 10px; }
 .arrow svg, .box-close svg { display: block; width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .arrow[hidden] { display: none; }
@@ -225,7 +224,7 @@ section { position: relative; padding: 130px clamp(20px, 7vw, 110px); }
 #nextProject { left: 100%; }
 
 .project-box {
-    width: min(92vw, 900px, (100vh - 250px) * 1.6); min-width: min(92vw, 560px); max-width: none; max-height: 92vh;
+    width: min(92vw, 900px, (100vh - 320px) * 1.6); min-width: min(92vw, 560px); max-width: none; max-height: 92vh;
     margin: auto; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px;
     background: #0c0c0c; color: #fff; overflow: auto;
 }
@@ -251,11 +250,12 @@ section { position: relative; padding: 130px clamp(20px, 7vw, 110px); }
 }
 .project-cover[data-brand="cuarto"]::after {
     left: 20.9%; top: 1.25%; width: 7.8%; height: 4.15%;
-    background-color: #33221c; background-image: url("images/cuarto-marca.svg");
+    background-color: #33221c; background-image: url("images/cuarto-marca.svg?v=luna");
 }
 .box-shot { display: block; width: 100%; height: auto; border-radius: 8px; }
 .box-shot[hidden] { display: none; }
-.box-foot { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 28px; }
+.box-summary { margin-top: 16px; line-height: 1.55; font-size: 1rem; color: #eee9ec; text-align: left; }
+.box-foot { border-top: 1px solid #ffffff24; padding-top: 16px; margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 28px; }
 .box-foot dt { color: #c9bfc6; font-size: 0.9375rem; }
 .box-foot .actions { margin-top: 0; }
 

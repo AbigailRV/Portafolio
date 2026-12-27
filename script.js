@@ -3,9 +3,10 @@ const PROJECTS = [
         title: 'Raymundo Motos',
         logo: 'images/raymundo-logo.png',
         font: { name: 'Archivo', file: 'fonts/archivo.woff2', weight: 800 },
-        description: {
-            es: 'Tienda de motos con catálogo administrable, recomendaciones con IA y pedidos por WhatsApp.',
-            en: 'Motorcycle store with a catalog management dashboard, AI recommendations and WhatsApp orders.'
+        description: { es: 'Tienda de motos', en: 'Motorcycle store' },
+        summary: {
+            es: 'Permite comparar motos, ver los colores disponibles y enviar el pedido por WhatsApp. Desde el panel de administración se actualizan los modelos, las fotos y los precios.',
+            en: 'Shoppers can compare motorcycles, preview available colors and send orders via WhatsApp. The store manages models, photos and prices from its dashboard.'
         },
         tech: {
             js: {
@@ -42,9 +43,10 @@ const PROJECTS = [
         wordmark: 'images/rueda-marca.svg',
         coverBrand: 'rueda',
         font: { name: 'Manrope', file: 'fonts/manrope.woff2', weight: 800 },
-        description: {
-            es: 'Sistema de inventario y ventas para una tienda de motos eléctricas.',
-            en: 'Inventory and sales system for an electric motorcycle shop.'
+        description: { es: 'Inventario y ventas', en: 'Inventory and sales' },
+        summary: {
+            es: 'La tienda puede registrar clientes y productos a partir de fotos, controlar el stock y las ventas, y llevar el seguimiento de pagos y trámites de placas.',
+            en: 'Store staff can add customers and products from photos, manage stock and sales, and track payments and vehicle registrations.'
         },
         tech: {
             spring: {
@@ -84,13 +86,14 @@ const PROJECTS = [
     },
     {
         title: 'Cuarto',
-        logo: 'images/cuarto-logo.svg?v=2',
-        wordmark: 'images/cuarto-marca.svg',
+        logo: 'images/cuarto-logo.svg?v=luna',
+        wordmark: 'images/cuarto-marca.svg?v=luna',
         coverBrand: 'cuarto',
         font: { name: 'Sora', file: 'fonts/sora.woff2', weight: 700 },
-        description: {
-            es: 'Demo de reservas de hotel con un calendario de ocupación y un panel para recepción.',
-            en: 'Hotel booking demo with an occupancy calendar and a front desk dashboard.'
+        description: { es: 'Reservas de hotel', en: 'Hotel reservations' },
+        summary: {
+            es: 'Los huéspedes pueden consultar fechas disponibles y reservar una habitación. Recepción gestiona la ocupación, las entradas, las salidas y los cobros desde un calendario.',
+            en: 'Guests can check availability and book a room. The front desk uses a calendar to manage occupancy, check-ins, check-outs and payments.'
         },
         tech: {
             react: {
@@ -388,6 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
             mark.alt = p.title;
             $('#projectName').replaceChildren(mark);
         }
+        $('#projectSummary').textContent = p.summary[lang];
         const shot = $('#projectShot');
         shot.parentElement.dataset.brand = p.coverBrand || '';
         shot.hidden = !p.image;
@@ -408,6 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
             root.style.setProperty('--light-b', p.lights[1]);
         }
         box.showModal();
+        box.scrollTop = 0;
     }
     $('#closeProject').addEventListener('click', () => box.close());
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
